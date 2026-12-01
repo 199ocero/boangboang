@@ -1,0 +1,3980 @@
+{
+    "title": "The Hospital Locks Down In 5 Days And Only YOU Know",
+    "series": null,
+    "cast": [
+        {
+            "id": "you",
+            "name": "You",
+            "hat": "cap",
+            "color": "#f2f2f2",
+            "skin": "normal"
+        },
+        {
+            "id": "theo",
+            "name": "Theo",
+            "hat": "none",
+            "color": "#4f8fe0",
+            "skin": "normal"
+        },
+        {
+            "id": "dee",
+            "name": "Nurse Dee",
+            "hat": "none",
+            "color": "#a066e0",
+            "skin": "normal"
+        },
+        {
+            "id": "dee_infected",
+            "name": "Nurse Dee",
+            "hat": "none",
+            "color": "#a066e0",
+            "skin": "zombie"
+        },
+        {
+            "id": "vale",
+            "name": "Dr. Ines Vale",
+            "hat": "none",
+            "color": "#e0a83a",
+            "skin": "normal"
+        }
+    ],
+    "chapters": [
+        {
+            "title": "The Voicemail",
+            "scenes": [
+                {
+                    "narration": "Code Black. All staff, seal the east wing. Do not go below ground floor.",
+                    "tone": "serious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Hospital PA",
+                        "heading": "Code Black.",
+                        "body": "Seal the east wing. Do not go below ground floor."
+                    },
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "two-tone hospital PA chime over a ceiling speaker",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "That announcement comes five days from now. Only you know it's coming.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Five days left. St. Aldric's Hospital, 1:38 in the morning.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "5 Days Left",
+                        "heading": "The Voicemail",
+                        "body": "St. Aldric's Hospital, 1:38 a.m."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "You're the night porter. You carry master keys to every door in this building.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -4,
+                            "facing": 1,
+                            "action": "walk",
+                            "expression": "bored"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 1,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 5,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "heavy ring of keys jangling on a belt",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "At 1:40, your phone buzzes. A voicemail from an unknown number.",
+                    "tone": "curious",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "confused",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "phone vibrating on a metal desk",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "A tired woman says: at 2:14, an ambulance brings a man with grey fingernails.",
+                    "tone": "tense",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Voicemail, 1:40 a.m.",
+                        "heading": "2:14. Grey fingernails.",
+                        "body": "Unknown number. A tired woman's voice."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "She says, chain the morgue doors. You have five days. Then she hangs up.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "At 2:14 exactly, an ambulance swings into the bay. Lights, no siren.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "street",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -4,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "car",
+                            "x": 3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "flash",
+                            "sfx": "tyres hissing on wet tarmac",
+                            "system": null
+                        },
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": -1.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The man on the stretcher is grey at every fingernail. It's real.",
+                    "tone": "scared",
+                    "kind": "closeup",
+                    "set": "street",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "surprised"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, the first decision. Run tonight, or stay.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "street",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "car",
+                            "x": 4
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Your little brother Theo is on Ward 3. He's ten.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": 1,
+                            "action": "walk",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 2.8,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "smirk",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "soft beep of an IV pump",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "He's recovering from bowel surgery, on an IV drip. He can't be moved for two weeks.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 0,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "sad",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, you stay. You watch him sleep for a while.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2.5,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "sad"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You have $900, one key ring, and five days.",
+                    "tone": "serious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "Your resources",
+                        "heading": "$900",
+                        "body": "1 key ring. 5 days."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Back at your desk, you replay the voicemail. Under her voice, something hums.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 12,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "low steady electrical hum through a phone speaker",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "A low, steady drone. Like a very big refrigerator.",
+                    "tone": "ominous",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "At 3:02, a plastic capsule thuds into the tube station by your desk.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "plastic capsule thudding into a pneumatic tube station",
+                            "system": null
+                        },
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Inside, a note in neat block capitals. Ward 3. Fire doors. Start tonight.",
+                    "tone": "ominous",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Tube note, 3:02 a.m.",
+                        "heading": "Ward 3. Fire doors.",
+                        "body": "Start tonight."
+                    },
+                    "beats": []
+                }
+            ]
+        },
+        {
+            "title": "Fortifying Ward 3",
+            "scenes": [
+                {
+                    "narration": "Four days left. Problem one is the door.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 4",
+                        "heading": "The Door",
+                        "body": ""
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Ward 3 has magnetic locks. If the power drops, they fail open.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "point",
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "electric door lock clicking open",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, you chain the fire doors with two heavy bike locks.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2.5,
+                            "facing": -1,
+                            "action": "walk",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": null,
+                            "expression": null,
+                            "x": 0.8,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 3,
+                            "actor": "you",
+                            "action": "stack_shelf",
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "heavy chain rattling through door handles",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Then a steel bar bracket, fixed into the frame with 3-inch screws.",
+                    "tone": "calm",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0.8,
+                            "facing": -1,
+                            "action": "stack_shelf",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "power drill driving long screws into wood",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Problem two, water. The ward taps all run off a roof tank.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "crate",
+                            "x": 3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "point",
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, you fill 40 jugs and the big tub in the sluice room.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "stack_shelf",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "crate",
+                            "x": 1
+                        },
+                        {
+                            "kind": "crate",
+                            "x": 3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": "you",
+                            "action": null,
+                            "expression": null,
+                            "x": 0,
+                            "fx": null,
+                            "sfx": "water gushing into plastic jugs",
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "stack_shelf",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Eight drops of unscented bleach per gallon. Wait thirty minutes before drinking.",
+                    "tone": "calm",
+                    "kind": "closeup",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Water, 70 gallons. Two people. That's thirty-five days.",
+                    "tone": "relieved",
+                    "kind": "card",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "40 jugs + sluice tub",
+                        "heading": "70 gal",
+                        "body": "2 people = 35 days"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Then food. You spend all $900 on rice, oats and peanut butter.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "supermarket_aisle",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -4,
+                            "facing": 1,
+                            "action": "walk",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "cart",
+                            "x": -2.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": "you",
+                            "action": null,
+                            "expression": null,
+                            "x": 2,
+                            "fx": null,
+                            "sfx": "shopping cart wheels squeaking",
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "stack_shelf",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Plus a box of jelly cups from the hospital kitchen. Food, 40 days.",
+                    "tone": "excited",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2,
+                            "facing": 1,
+                            "action": "stack_shelf",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "crate",
+                            "x": 3.5
+                        },
+                        {
+                            "kind": "crate",
+                            "x": 4.8
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": "level_up_pose",
+                            "expression": "happy",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "cardboard box thumping onto a counter",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Day 3. Two in the morning. The ward is quiet.",
+                    "tone": "calm",
+                    "kind": "card",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 3",
+                        "heading": "Obs Time",
+                        "body": "2:00 a.m."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Three soft knocks. Soft, soft, soft. That's Nurse Dee, every night.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee",
+                            "x": -1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "happy"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1.8,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "dee",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "three soft knocks on a ward door",
+                            "system": null
+                        },
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "happy",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Dee smiles and says, \"Obs time, Theo.\" She checks his drip.",
+                    "tone": null,
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "dee",
+                    "actors": [
+                        {
+                            "id": "dee",
+                            "x": 2.5,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "She hands him a jelly. \"The orange one, for the bravest boy on the ward.\"",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee",
+                            "x": 2,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "happy"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": "dee",
+                            "action": "point",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 9,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "laughing",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "plastic lid peeling off a jelly cup",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo sleeps in the side room now. So you invent a wall code.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 2,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": "punch",
+                            "expression": "happy",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "knuckles tapping on a plaster wall",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Two taps. Pause. One tap. It means, I'm here.",
+                    "tone": "whispers",
+                    "kind": "card",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "The wall code",
+                        "heading": "Tap tap ... tap",
+                        "body": "I'm here."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "You warn Dee. Something is coming. Please, stay up on Ward 3.",
+                    "tone": "nervous",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "worried"
+                        },
+                        {
+                            "id": "dee",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "dee",
+                            "action": null,
+                            "expression": "confused",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Dee laughs kindly. She says the ER needs her more.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "dee",
+                    "actors": [
+                        {
+                            "id": "dee",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "talk",
+                            "expression": "laughing"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 3,
+                            "actor": "dee",
+                            "action": null,
+                            "expression": "happy",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Day 2. Another capsule thuds into the tube station.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": "idle",
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "plastic capsule thudding into a pneumatic tube",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The note smells of formaldehyde. And there's frost on the paper.",
+                    "tone": "curious",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Then the radio crackles. Every ambulance in the city is coming here.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "radio static crackling",
+                            "system": null
+                        },
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": "flash",
+                            "sfx": "distant ambulance sirens",
+                            "system": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Outbreak Day",
+            "scenes": [
+                {
+                    "narration": "Day zero. Six in the evening. The radio on your desk clicks on.",
+                    "tone": "serious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 0",
+                        "heading": "Outbreak Day",
+                        "body": "6:00 p.m."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "A flat voice reads the rules. Stay inside. Keep your lights low.",
+                    "tone": "calm",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "emergency broadcast tone over a radio",
+                            "system": null
+                        },
+                        {
+                            "word": 6,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "And the last one. Do not answer call bells. Then the broadcast loops.",
+                    "tone": "serious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Emergency broadcast",
+                        "heading": "Do not answer call bells.",
+                        "body": "Stay inside. Lights low."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "At 7:00, Dee waves from the lift. She's going down to help the ER.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        },
+                        {
+                            "id": "dee",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "talk",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "dee",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": "point",
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You ask her to stay. She just taps her watch and smiles.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "sad",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, you watch the CCTV wall. Camera after camera. And you learn fast.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 6,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 12,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Rule one. The infected walk back to where they were treated.",
+                    "tone": "ominous",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Learned on CCTV",
+                        "heading": "They return to where they were treated.",
+                        "body": "Rule #1"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "In the east wing, a call button buzzes. Every one of them turns toward it.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [],
+                    "props": [
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -1
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 6,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "electronic call bell buzzing in an empty corridor",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Rule two. They come to call buttons and alarms.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Learned on CCTV",
+                        "heading": "They come to bells and alarms.",
+                        "body": "Rule #2"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Then the worst one. A porter still pushes an empty bed down the hall.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [],
+                    "props": [
+                        {
+                            "kind": "cart",
+                            "x": 1
+                        },
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -4
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "squeaking wheels of a hospital bed rolling slowly",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "A nurse with grey hands still stops at every door. Still doing rounds.",
+                    "tone": "whispers",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "sad",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Rule three. They keep their old routines.",
+                    "tone": "sad",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Learned on CCTV",
+                        "heading": "They keep their old routines.",
+                        "body": "Rule #3"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "At 9:12, the lockdown shutters drop. Every door in the building seals.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "heavy metal shutters slamming down",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The radio says thirty days. Then the army clears the city.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "radio static crackling",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Dee went down at seven. She hasn't come back. Theo asks where she is.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 3.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "theo",
+                            "action": "talk",
+                            "expression": "confused",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You tell him she's busy. You don't look at the door.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "idle",
+                            "expression": "sad",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Near midnight, another capsule thuds into the tube station.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -3,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": "surprised",
+                            "x": 1,
+                            "fx": null,
+                            "sfx": "plastic capsule thudding into a pneumatic tube station",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Inside, a hospital ID badge. The photo is scratched out. Only Pathology, B1 remains.",
+                    "tone": "curious",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "surprised"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "confused",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Water, 70 gallons. Food, 40 days. IV bags, 60. Thirty days to go.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "Sealed in",
+                        "heading": "30 days to go",
+                        "body": "Water 70 gal · Food 40 days · IV bags 60"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Two in the morning. The ward is silent. Theo is asleep.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "bored"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "neutral",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "faint hum of a hospital generator",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Then, three soft knocks on the ward door. Soft. Soft. Soft.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 3,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "three slow soft knocks on a wooden door",
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Obs Time",
+            "scenes": [
+                {
+                    "narration": "Day six. Twenty-four days to go. The generators become the next problem.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 6",
+                        "heading": "Obs Time",
+                        "body": "24 days to go"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Three diesel units sit in the basement. They hold thirty days of fuel.",
+                    "tone": "calm",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 1.5,
+                            "fx": null,
+                            "sfx": "low diesel generators droning far below",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "But only if two whole wings go dark. So, you choose.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You cut the east wing and the theatres. Their call bells fall silent.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": "you",
+                            "action": "cast",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "heavy breaker switches clunking off",
+                            "system": null
+                        },
+                        {
+                            "word": 11,
+                            "actor": "you",
+                            "action": "idle",
+                            "expression": "sad",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Fuel, thirty days. Exactly enough, if nothing goes wrong.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "3 generators, 2 wings dark",
+                        "heading": "30 days fuel",
+                        "body": "No margin for error"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Every night at exactly two, the knocks come back. Soft, soft, soft.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 2,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "dee_infected",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "three soft knocks on a heavy ward door",
+                            "system": null
+                        },
+                        {
+                            "word": 11,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo sits up in bed. He whispers, \"It's Dee.\"",
+                    "tone": "whispers",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "You kneel by the chained door. You ask what jelly Theo gets.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": "you",
+                            "action": "sit",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": "talk",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The voice is hoarse, like she has a cold. \"The orange one.\"",
+                    "tone": "tense",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "a rasping breath behind a door",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Then she stops. She never says, for the bravest boy.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "surprised"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Something purple covers the peephole. A sleeve, pressed flat against the glass.",
+                    "tone": "ominous",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "fabric squeaking against glass",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "She knows the knock. She knows his name. You don't open.",
+                    "tone": "sad",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -1.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "sad"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": 0.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 2.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 10,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "crying",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo cries into his pillow. You tap his wall. Two. Pause. One.",
+                    "tone": "sad",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "sad"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "crying"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 6,
+                            "actor": "you",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "two soft taps on a hospital wall",
+                            "system": null
+                        },
+                        {
+                            "word": 11,
+                            "actor": "you",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "one soft tap on a wall",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You keep tapping until his breathing slows. Neither of you says it.",
+                    "tone": "sighs",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "Day eighteen. Food, twenty-six days. IV bags, thirty-one.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "Day 18",
+                        "heading": "Food 26 days",
+                        "body": "IV bags 31 · Water 70 gal"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Every capsule arrives from the same station. B1. The morgue level.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": "point",
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "a plastic capsule thudding into a tube station",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Pathology. The morgue. Somebody down there is still alive.",
+                    "tone": "curious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Tube station log",
+                        "heading": "Sender: B1",
+                        "body": "Every capsule. Every time."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Day nineteen. 4:51 in the morning. The lights flicker.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "bored"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": "flash",
+                            "sfx": "fluorescent lights buzzing and flickering",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The fuel gauge drops. Down in the basement, the valve has stuck shut.",
+                    "tone": "ominous",
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 3,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "a generator engine sputtering",
+                            "system": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "The Basement",
+            "scenes": [
+                {
+                    "narration": "Day twenty-four. Five days on half power. The fuel gauge reads nine hours.",
+                    "tone": "serious",
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 24",
+                        "heading": "Nine Hours",
+                        "body": "Fuel left in the generators"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "The only manual valve is on B1. Right beside the morgue.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You chain Theo inside the side room. Tell him to count to 100, eyes shut.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 2.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "bike lock chain rattling through a door handle",
+                            "system": null
+                        },
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": "talk",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo squeezes his eyes shut. He whispers, \"One. Two. Three.\"",
+                    "tone": "whispers",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 4.5,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "On the service stairs, you wire a dead call button to a battery.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "stack_shelf",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 5,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "small click of wires touching a battery terminal",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You press it. Far off, in the east wing, a bell buzzes.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": "you",
+                            "action": "punch",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 11,
+                            "actor": "you",
+                            "action": "idle",
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "distant hospital call bell buzzing",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Shuffling feet pass the stairwell door. All heading east. It works.",
+                    "tone": "relieved",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "cower",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "many feet shuffling past a door",
+                            "system": null
+                        },
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": "idle",
+                            "expression": "happy",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Rule two holds. A bell anywhere will pull them away.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Rule #2, tested",
+                        "heading": "Bells pull them away.",
+                        "body": "Even a dead wing, on a battery."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "B1. The morgue doors bulge against the chain you fitted on day five.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "neutral"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "barricade",
+                            "x": -1
+                        },
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -4.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "steel doors thudding against a straining chain",
+                            "system": null
+                        },
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Every infected body brought down here is behind that chain.",
+                    "tone": "scared",
+                    "kind": "closeup",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "In the cold room, frost coats the glass. Something hums, like a big refrigerator.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 4,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "crate",
+                            "x": -4
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 1.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "confused",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "low steady refrigerator hum",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Behind the frost, a woman in a lab coat looks up. She's alive.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "confused"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "crate",
+                            "x": -4
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "vale",
+                            "action": "idle",
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 11,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "She says your name. That tired voice. The voicemail. Dr. Ines Vale.",
+                    "tone": "curious",
+                    "kind": "closeup",
+                    "set": "stockroom",
+                    "camera": "slow_push",
+                    "focus": "vale",
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "She found the first case in her lab. Nobody listened. So she sent tubes.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": "vale",
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": -2,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "Her forearm is bandaged. She says the cold slows the bite.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": -1.5,
+                            "facing": 1,
+                            "action": "talk",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "surprised"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "worried",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Together, you heave the valve wheel. It groans. Then it turns.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": -0.8,
+                            "facing": 1,
+                            "action": "cast",
+                            "expression": "determined"
+                        },
+                        {
+                            "id": "you",
+                            "x": 0.8,
+                            "facing": -1,
+                            "action": "cast",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "rusted metal valve wheel groaning",
+                            "system": null
+                        },
+                        {
+                            "word": 9,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "The generators roar back to life. Fuel is flowing again.",
+                    "tone": "relieved",
+                    "kind": "card",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "Generators",
+                        "heading": "3 of 3 running",
+                        "body": "Fuel flowing. Thirty days, back on track."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "Then a crack of metal. The morgue chain snaps.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": 0,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "happy"
+                        },
+                        {
+                            "id": "you",
+                            "x": 2,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -4.5
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "heavy chain snapping and steel doors bursting open",
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "vale",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "turn_scared",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Vale says, \"I'll hold the door.\" She shoves you onto the stairs.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "vale",
+                            "x": 0.5,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "determined"
+                        },
+                        {
+                            "id": "you",
+                            "x": 2,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -4
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "vale",
+                            "action": "cast",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 8,
+                            "actor": "you",
+                            "action": "run",
+                            "expression": null,
+                            "x": 5.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You look back once. She's already pulling the cold-room door shut.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "stockroom",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 5.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "crying"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "Then a slam. Heavy steel. Then nothing at all.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "stockroom",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 2,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "heavy steel door slamming shut",
+                            "system": null
+                        },
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "cower",
+                            "expression": "crying",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Day Thirty",
+            "scenes": [
+                {
+                    "narration": "Day thirty. 1:50 in the morning. The radio on your desk crackles.",
+                    "tone": null,
+                    "kind": "card",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "title",
+                        "kicker": "Day 30",
+                        "heading": "1:50 A.M.",
+                        "body": "40 minutes left"
+                    },
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "radio static crackling on a desk",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "A helicopter will land on the roof at 2:30. It waits five minutes.",
+                    "tone": "serious",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "surprised"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 10,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "determined",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "On the CCTV, the main corridor is full. They're walking their rounds.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "worried"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 3,
+                            "actor": "you",
+                            "action": "point",
+                            "expression": "scared",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "So, you use rule two one last time. Bells pull them away.",
+                    "tone": null,
+                    "kind": "closeup",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "At 2:11, you switch on every call bell in Ward 2.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "office",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "determined"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 3,
+                            "actor": "you",
+                            "action": "cast",
+                            "expression": null,
+                            "x": null,
+                            "fx": "flash",
+                            "sfx": "dozens of hospital call bells buzzing at once",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Down the corridor, every head turns. They shuffle off to answer.",
+                    "tone": "ominous",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "pan_left",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [
+                        {
+                            "kind": "zombie_crowd",
+                            "x": -3
+                        }
+                    ],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 6,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "slow shuffling feet on hospital lino",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You unchain the ward door. Theo holds your hand, IV bag on his chest.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "worried"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 3.2,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 1,
+                            "actor": "you",
+                            "action": "cast",
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "bike lock chain sliding loose",
+                            "system": null
+                        },
+                        {
+                            "word": 5,
+                            "actor": "you",
+                            "action": "walk",
+                            "expression": null,
+                            "x": -1,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 6,
+                            "actor": "theo",
+                            "action": "walk",
+                            "expression": null,
+                            "x": 0.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "A purple sleeve passes the doorway. Dee. Still a nurse. Still answering bells.",
+                    "tone": "whispers",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -2,
+                            "facing": -1,
+                            "action": "walk",
+                            "expression": "neutral"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "dee_infected",
+                            "action": "walk",
+                            "expression": null,
+                            "x": -4,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 6,
+                            "actor": "theo",
+                            "action": null,
+                            "expression": "crying",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo looks at her for a long moment. He whispers, \"Bye, Dee.\"",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "apartment",
+                    "camera": "slow_push",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 0,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 8,
+                            "actor": "theo",
+                            "action": "talk",
+                            "expression": "crying",
+                            "x": null,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "She stops. Her head tilts toward his voice. Then she walks to the bells.",
+                    "tone": "tense",
+                    "kind": "wide",
+                    "set": "apartment",
+                    "camera": "orbit",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "dee_infected",
+                            "x": -4,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "confused"
+                        },
+                        {
+                            "id": "you",
+                            "x": 1.5,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "scared"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 3,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "crying"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": "dee_infected",
+                            "action": "walk",
+                            "expression": "neutral",
+                            "x": -6,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "You climb eleven flights. At 2:29, rotor wind hits the roof.",
+                    "tone": "urgent",
+                    "kind": "wide",
+                    "set": "street",
+                    "camera": "pan_right",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -4,
+                            "facing": 1,
+                            "action": "run",
+                            "expression": "determined"
+                        },
+                        {
+                            "id": "theo",
+                            "x": -5.5,
+                            "facing": 1,
+                            "action": "run",
+                            "expression": "scared"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 0,
+                            "actor": "you",
+                            "action": "run",
+                            "expression": null,
+                            "x": 2,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 0,
+                            "actor": "theo",
+                            "action": "run",
+                            "expression": null,
+                            "x": 0.5,
+                            "fx": null,
+                            "sfx": null,
+                            "system": null
+                        },
+                        {
+                            "word": 6,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": "shake",
+                            "sfx": "helicopter rotors thudding overhead",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Water, nine gallons. Food, two days. IV bags, four. People, two. Of four.",
+                    "tone": "sighs",
+                    "kind": "card",
+                    "set": "street",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "stat",
+                        "kicker": "Final inventory",
+                        "heading": "2 of 4",
+                        "body": "Water 9 gal · Food 2 days · IV bags 4"
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "In your jacket, you find one last capsule. Vale slipped it in when she shoved you.",
+                    "tone": "curious",
+                    "kind": "wide",
+                    "set": "street",
+                    "camera": "slow_push",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "confused"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 1.8,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 7,
+                            "actor": "you",
+                            "action": null,
+                            "expression": "surprised",
+                            "x": null,
+                            "fx": null,
+                            "sfx": "plastic capsule clicking open",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "Theo's chart listed one visitor. Every night. Never missed. That's why she picked you.",
+                    "tone": "sad",
+                    "kind": "card",
+                    "set": "street",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "Dr. Ines Vale",
+                        "heading": "One visitor. Every night.",
+                        "body": "Never missed."
+                    },
+                    "beats": []
+                },
+                {
+                    "narration": "She needed someone who would never leave him. Someone who would stay.",
+                    "tone": "sad",
+                    "kind": "closeup",
+                    "set": "street",
+                    "camera": "static",
+                    "focus": "you",
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": 0,
+                            "facing": 1,
+                            "action": "idle",
+                            "expression": "crying"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "The helicopter lifts. Theo leans on your arm and taps. Two. Pause. One.",
+                    "tone": null,
+                    "kind": "wide",
+                    "set": "street",
+                    "camera": "zoom_out",
+                    "focus": null,
+                    "actors": [
+                        {
+                            "id": "you",
+                            "x": -0.8,
+                            "facing": 1,
+                            "action": "sit",
+                            "expression": "sad"
+                        },
+                        {
+                            "id": "theo",
+                            "x": 0.8,
+                            "facing": -1,
+                            "action": "sit",
+                            "expression": "sad"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": [
+                        {
+                            "word": 9,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "two soft taps on a jacket sleeve",
+                            "system": null
+                        },
+                        {
+                            "word": 12,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "one soft tap",
+                            "system": null
+                        }
+                    ]
+                },
+                {
+                    "narration": "I'm here. Below you, every bell in St. Aldric's keeps ringing.",
+                    "tone": "relieved",
+                    "kind": "closeup",
+                    "set": "street",
+                    "camera": "slow_push",
+                    "focus": "theo",
+                    "actors": [
+                        {
+                            "id": "theo",
+                            "x": 0,
+                            "facing": -1,
+                            "action": "idle",
+                            "expression": "happy"
+                        }
+                    ],
+                    "props": [],
+                    "card": null,
+                    "beats": []
+                },
+                {
+                    "narration": "Two in the morning. Three soft knocks. Would you have opened the door?",
+                    "tone": "whispers",
+                    "kind": "card",
+                    "set": "apartment",
+                    "camera": "static",
+                    "focus": null,
+                    "actors": [],
+                    "props": [],
+                    "card": {
+                        "style": "note",
+                        "kicker": "2:00 A.M.",
+                        "heading": "Would you open the door?",
+                        "body": "Soft. Soft. Soft."
+                    },
+                    "beats": [
+                        {
+                            "word": 4,
+                            "actor": null,
+                            "action": null,
+                            "expression": null,
+                            "x": null,
+                            "fx": null,
+                            "sfx": "three soft knocks on a ward door",
+                            "system": null
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

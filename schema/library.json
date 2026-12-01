@@ -1,0 +1,115 @@
+{
+  "kinds": [
+    "wide",
+    "closeup",
+    "card"
+  ],
+  "card_styles": [
+    "title",
+    "note",
+    "stat"
+  ],
+  "sets": [
+    "apartment",
+    "supermarket_front",
+    "supermarket_aisle",
+    "office",
+    "stockroom",
+    "street",
+    "forest",
+    "tower_floor",
+    "system_void"
+  ],
+  "camera_moves": [
+    "static",
+    "slow_push",
+    "pan_left",
+    "pan_right",
+    "zoom_out",
+    "orbit"
+  ],
+  "actions": [
+    "idle",
+    "walk",
+    "run",
+    "talk",
+    "point",
+    "stack_shelf",
+    "turn_scared",
+    "cower",
+    "fall",
+    "sit",
+    "punch",
+    "sword_slash",
+    "cast",
+    "level_up_pose"
+  ],
+  "expressions": [
+    "neutral",
+    "scared",
+    "angry",
+    "happy",
+    "determined",
+    "laughing",
+    "smirk",
+    "sad",
+    "crying",
+    "surprised",
+    "worried",
+    "embarrassed",
+    "confused",
+    "bored"
+  ],
+  "hats": [
+    "none",
+    "cap",
+    "helmet",
+    "crown"
+  ],
+  "skins": [
+    "normal",
+    "zombie",
+    "god"
+  ],
+  "props": [
+    "cart",
+    "crate",
+    "barricade",
+    "car",
+    "zombie_crowd"
+  ],
+  "fx": [
+    "shake",
+    "flash",
+    "particles",
+    "slash",
+    "aura",
+    "damage_number",
+    "blood"
+  ],
+  "system_ops": [
+    "level_up",
+    "stat",
+    "skill_add",
+    "item_add",
+    "quest_start",
+    "quest_done",
+    "regress"
+  ],
+  "tones": [
+    "calm",
+    "serious",
+    "curious",
+    "tense",
+    "ominous",
+    "whispers",
+    "nervous",
+    "scared",
+    "urgent",
+    "excited",
+    "relieved",
+    "sad",
+    "sighs",
+    "exhausted"
+  ]
+}

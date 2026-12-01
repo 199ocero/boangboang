@@ -1,0 +1,13 @@
+/vendor
+/.idea
+/.vscode
+/.vagrant
+.phpunit.result.cache
+.env
+/node_modules
+/renderer/node_modules
+/references
+/episodes/*/audio
+/episodes/*/sfx
+/episodes/*/*.mp4
+.DS_Store

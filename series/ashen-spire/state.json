@@ -1,0 +1,6 @@
+{
+  "mc": {"name": "Rin", "level": 1, "hp": 100, "stats": {"str": 3, "agi": 4, "vit": 3, "int": 6}, "skills": [], "title": "Porter", "regressions": 1},
+  "inventory": ["Porter's pack"],
+  "quests": {},
+  "episodes": []
+}
