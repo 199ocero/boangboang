@@ -32,7 +32,7 @@ class OutlineWriter implements Agent, HasStructuredOutput
         $lib = Episode::library();
 
         return [
-            'title' => $schema->string()->description('YouTube title in the survival format: a disaster, a deadline and "only YOU know" (e.g. "The Flood Hits In 4 Days And Only YOU Know"), under 70 characters')->required(),
+            'title' => $schema->string()->description('YouTube title in the format "<Disaster>: <N> Days Locked Inside a <Place>", the place being the hook (e.g. "Zombie Outbreak: 30 Days Locked Inside a Hospital"), under 70 characters')->required(),
             'cast' => $schema->array()->items($schema->object(fn ($s) => [
                 'id' => $s->string()->description('short lowercase id; the viewer is always "you"')->required(),
                 'name' => $s->string()->required(),

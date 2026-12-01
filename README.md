@@ -18,6 +18,7 @@ ln -s "$PWD/boang" ~/.local/bin/boang   # run as `boang` from anywhere (any dir 
 ## Make an episode
 ```sh
 boang start   # asks for the topic, series, minutes and episode name, then runs make
+boang search [text]   # lists episodes with the step each is on; pick one to continue from there (or open it in studio)
 # or, all in one line:
 boang make six-days --premise="an outbreak starts in 6 days and only you know; you and your little brother in a 9th-floor apartment"
 ```

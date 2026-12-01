@@ -136,3 +136,31 @@ it('asks for topic, series and length, then writes the episode', function () {
     OutlineWriter::assertPrompted(fn ($p) => str_contains($p->prompt, 'Locked in a supermarket') && str_contains($p->prompt, '3-minute'));
     expect(Episode::load('locked-in')['series'])->toBe('demo-series');
 });
+
+it('reads the next pipeline step from what is on disk', function () {
+    $ep = ['title' => 't', 'series' => null, 'cast' => [], 'chapters' => [
+        ['title' => 'One', 'scenes' => [scene('Doors open.', [['word' => 0, 'sfx' => 'door creak']])]],
+    ]];
+    $dir = $this->dir.'/ep';
+    Episode::save('ep', $ep);
+    expect(Episode::next('ep'))->toBe('sets');
+
+    mkdir("$dir/components");
+    touch("$dir/components/sets.tsx");
+    expect(Episode::next('ep'))->toBe('voice');
+
+    mkdir("$dir/audio");
+    touch("$dir/audio/ch01.mp3");
+    $ep['chapters'][0]['audio'] = 'audio/ch01.mp3';
+    Episode::save('ep', $ep);
+    expect(Episode::next('ep'))->toBe('sfx');
+
+    $ep['chapters'][0]['scenes'][0]['beats'][0]['sfx_file'] = 'sfx/x.wav';
+    Episode::save('ep', $ep);
+    expect(Episode::next('ep'))->toBe('render');
+
+    touch("$dir/out.mp4", time() + 5);
+    expect(Episode::next('ep'))->toBe('done');
+
+    $this->artisan('make ep --from=nope')->assertFailed();
+});

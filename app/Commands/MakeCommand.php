@@ -11,7 +11,8 @@ class MakeCommand extends Command
         {--premise= : What the story is about (needed unless the episode exists)}
         {--series=}
         {--minutes=10}
-        {--yes : Do not pause to review the script}';
+        {--yes : Do not pause to review the script}
+        {--from=sets : Start at this step (sets, voice, sfx or render)}';
 
     protected $description = 'new → sets → voice → sfx → render';
 
@@ -30,11 +31,20 @@ class MakeCommand extends Command
             }
         }
 
-        if (! $this->option('yes') && ! $this->confirm("Review episodes/{$slug}/episode.json now if you like. Continue to voice, sfx and render?", true)) {
+        $steps = ['sets', 'voice', 'sfx', 'render'];
+        $from = array_search($this->option('from'), $steps, true);
+        if ($from === false) {
+            $this->error('--from must be one of: '.implode(', ', $steps));
+
+            return self::FAILURE;
+        }
+
+        // the script review only makes sense before the first step after `new`
+        if ($from === 0 && ! $this->option('yes') && ! $this->confirm("Review episodes/{$slug}/episode.json now if you like. Continue to voice, sfx and render?", true)) {
             return self::SUCCESS;
         }
 
-        foreach (['sets', 'voice', 'sfx', 'render'] as $step) {
+        foreach (array_slice($steps, $from) as $step) {
             if ($this->call($step, ['slug' => $slug]) !== self::SUCCESS) {
                 return self::FAILURE;
             }
