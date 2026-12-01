@@ -25,12 +25,18 @@ That runs four steps, which you can also run one at a time:
 
 | Step | Does |
 |---|---|
-| `boang new {slug} --premise=… [--series=name] [--minutes=10]` | Claude writes `episodes/{slug}/episode.json`: an outline, then scenes per chapter |
+| `boang new {slug} --premise=… [--series=name] [--minutes=10]` | Claude writes `episodes/{slug}/episode.json`: an outline with the story's own locations, then scenes per chapter |
+| `boang sets {slug} [--force] [--only=sets\|details]` | Claude draws the episode's own sets (`components/sets.tsx`, `prompts/sets.md`) and its story details (`components/details.tsx`, `prompts/details.md`: every object the narration names, animated by the beats that cue it), on the shared theme kit, type-checked |
+| `boang stage {slug} [--chapter=N]` | Re-stages an episode (locations, acting, camera, props, sound cues) without touching its narration or voice |
 | `boang voice {slug}` | ElevenLabs narration per chapter, with word timings written back (cached by text) |
-| `boang sfx {slug}` | ElevenLabs sound effects for every `sfx` cue (cached by prompt) |
+| `boang sfx {slug} [--no-earshot]` | Sound for every `sfx` cue: the open-source earshot bank when it truly matches (z ≥ 2.5), ElevenLabs otherwise (cached by prompt) |
 | `boang render {slug} [--frames=0-300]` | Remotion renders `out.mp4`; with `--frames`, a short `preview.mp4` |
 
-You can edit `episode.json` between steps. Preview it live with `cd renderer && npm run studio`. The studio shows `episodes/demo`; change the import in `renderer/src/Root.tsx` to preview another episode.
+You can edit `episode.json` between steps. Preview it live with `boang studio {slug}` (opens Remotion Studio on that episode; restart it after editing `episode.json`).
+
+**Thumbnail.** `boang render` also writes `thumbnail.jpg` (1280x720) from episode.json `thumbnail` (`title`, `sub`). Draw it as poster art in `episodes/{slug}/components/thumbnail.tsx` (export `THUMBNAIL`, see the zombie episode): one huge threat looking at the viewer, one big scared face, red against cold blue, 2-3 huge words and an arrow. Without that file it falls back to a staged scene (`thumbnail.scene` + `camera`), which reads far weaker at feed size.
+
+**Score.** Each chapter can carry `"music": {"file": "music/<track>.mp3", "gain": 0.8, "trim": 12, "title": "..."}`: one licensed track looped under that chapter (`renderer/src/ui/Music.tsx`). It swells on the chapter card, sits about 14 dB under the narration, lifts slightly in pauses, and fades into the next chapter. `gain` normalises the track to about -16 LUFS; `trim` skips seconds of its intro. Only use tracks whose licence allows it (CC0 / CC BY) and list them in the episode's `CREDITS.md` (CC BY credits go in the video description).
 
 ## How it fits together
 - `schema/library.json` lists everything the renderer can draw: sets, actions, expressions, props, fx and system ops. The Claude agents (`app/Ai/Agents`) build their structured-output schema from it, and the renderer's zod schema (`renderer/src/schema.ts`) uses the same lists. To add an action, add it to the JSON and add its keyframes in `renderer/src/rig/actions.ts`.

@@ -9,7 +9,7 @@ use RuntimeException;
 
 class VoiceCommand extends Command
 {
-    protected $signature = 'voice {slug} {--voice= : ElevenLabs voice id (default from .env)}';
+    protected $signature = 'voice {slug} {--voice= : ElevenLabs voice id (default from .env)} {--chapter= : Only re-voice this chapter (1-based); the others keep their audio and timings}';
 
     protected $description = 'Narrate each chapter with ElevenLabs and write word timings into the episode';
 
@@ -21,7 +21,11 @@ class VoiceCommand extends Command
         $dir = Episode::dir($slug);
         @mkdir("$dir/audio", 0755, true);
 
+        $only = $this->option('chapter');
         foreach ($ep['chapters'] as $c => &$chapter) {
+            if ($only && (int) $only !== $c + 1) {
+                continue;
+            }
             // Older models read "[whispers]" aloud, so tags only go to v3 and later.
             $tags = (bool) preg_match('/^eleven_v[3-9]/', config('boang.elevenlabs.model'));
             $text = implode(' ', array_map(

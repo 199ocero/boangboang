@@ -29,12 +29,26 @@ class RenderCommand extends Command
             return self::FAILURE;
         }
 
-        $cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Episode', $out, "--props=$dir/episode.json", "--public-dir=$dir", '--gl=angle', '--crf=14']; // high-bitrate master: YouTube re-encodes, low CRF avoids blocky motion
+        // the slug tells the renderer which episode's own components to load
+        $props = tempnam(sys_get_temp_dir(), 'props').'.json';
+        file_put_contents($props, json_encode(['slug' => $slug] + $ep, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        $cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Episode', $out, "--props=$props", "--public-dir=$dir", '--gl=angle', '--crf=14']; // high-bitrate master: YouTube re-encodes, low CRF avoids blocky motion
         if ($frames) {
             $cmd[] = "--frames=$frames";
         }
         if (! $renderer->run($cmd, $stream)->successful()) {
             return self::FAILURE;
+        }
+
+        // the YouTube thumbnail, when the episode stages one (episode.json `thumbnail`): 1280x720 JPEG
+        if (! empty($ep['thumbnail']) && ! $frames) {
+            $full = "$dir/thumbnail.full.jpg";
+            $still = ['npx', 'remotion', 'still', 'src/index.ts', 'Thumbnail', $full, "--props=$props", "--public-dir=$dir", '--image-format=jpeg', '--jpeg-quality=92'];
+            if ($renderer->run($still, $stream)->successful()) {
+                Process::run(['ffmpeg', '-loglevel', 'error', '-y', '-i', $full, '-vf', 'scale=1280:720', '-q:v', '2', "$dir/thumbnail.jpg"]);
+                @unlink($full);
+                $this->info("Thumbnail: $dir/thumbnail.jpg");
+            }
         }
 
         if ($ep['series'] && ! $frames) {

@@ -9,17 +9,6 @@
     "note",
     "stat"
   ],
-  "sets": [
-    "apartment",
-    "supermarket_front",
-    "supermarket_aisle",
-    "office",
-    "stockroom",
-    "street",
-    "forest",
-    "tower_floor",
-    "system_void"
-  ],
   "camera_moves": [
     "static",
     "slow_push",
@@ -42,7 +31,29 @@
     "punch",
     "sword_slash",
     "cast",
-    "level_up_pose"
+    "level_up_pose",
+    "look_around",
+    "listen",
+    "phone",
+    "knock",
+    "push",
+    "pick_up",
+    "peek",
+    "crouch",
+    "hands_on_head",
+    "arms_crossed",
+    "shiver",
+    "nod",
+    "wave",
+    "write",
+    "type",
+    "drink",
+    "search",
+    "sleep",
+    "reach",
+    "carry",
+    "read",
+    "check_watch"
   ],
   "expressions": [
     "neutral",
@@ -58,7 +69,8 @@
     "worried",
     "embarrassed",
     "confused",
-    "bored"
+    "bored",
+    "eyes_shut"
   ],
   "hats": [
     "none",
@@ -85,7 +97,9 @@
     "slash",
     "aura",
     "damage_number",
-    "blood"
+    "blood",
+    "flicker",
+    "lights_out"
   ],
   "system_ops": [
     "level_up",
@@ -111,5 +125,19 @@
     "sad",
     "sighs",
     "exhausted"
+  ],
+  "hairs": [
+    "messy",
+    "long",
+    "bun",
+    "buzz"
+  ],
+  "outfits": [
+    "hoodie",
+    "jacket",
+    "tee",
+    "lab_coat",
+    "scrubs",
+    "gown"
   ]
 }

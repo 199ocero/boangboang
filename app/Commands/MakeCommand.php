@@ -13,7 +13,7 @@ class MakeCommand extends Command
         {--minutes=10}
         {--yes : Do not pause to review the script}';
 
-    protected $description = 'new → voice → sfx → render';
+    protected $description = 'new → sets → voice → sfx → render';
 
     public function handle(): int
     {
@@ -34,7 +34,7 @@ class MakeCommand extends Command
             return self::SUCCESS;
         }
 
-        foreach (['voice', 'sfx', 'render'] as $step) {
+        foreach (['sets', 'voice', 'sfx', 'render'] as $step) {
             if ($this->call($step, ['slug' => $slug]) !== self::SUCCESS) {
                 return self::FAILURE;
             }

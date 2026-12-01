@@ -4,19 +4,24 @@ export type Pose = {
 	lean: number; // torso lean forward
 	head: number;
 	ls: number; le: number; rs: number; re: number; // shoulders / elbows (l = far side, r = near side)
+	lf: number; rf: number; // forearm length 0..1: < 1 when the forearm points at or away from the camera (folded arms)
 	lh: number; lk: number; rh: number; rk: number; // hips / knees
 	y: number; // hip drop
 	rot: number; // whole-body rotation about the feet (falls)
 };
 
 // Relaxed stance: soft knees, bent elbows, weight slightly on one leg. Straight limbs read as robotic.
-export const BASE: Pose = {lean: 0.03, head: 0.02, ls: -0.08, le: 0.32, rs: 0.1, re: 0.28, lh: 0.08, lk: -0.12, rh: -0.06, rk: -0.16, y: -0.015, rot: 0};
+export const BASE: Pose = {lean: 0.03, head: 0.02, ls: -0.08, le: 0.32, rs: 0.1, re: 0.28, lf: 1, rf: 1, lh: 0.08, lk: -0.12, rh: -0.06, rk: -0.16, y: -0.015, rot: 0};
 
 // A key may set its own time (`at`, 0..1 of the action) so moves get timing contrast: slow wind-up,
 // fast strike, slow recovery. `snap` makes the segment arriving at this key a fast ease-out (a hit).
 type Key = Partial<Pose> & {at?: number; snap?: boolean};
 type Action = {frames: number; loop: boolean; keys: Key[]; speed?: number; then?: string};
 const k = (p: Key) => p;
+// Folded arms seen side-on: elbows by the ribs, forearms across the chest (foreshortened toward the camera).
+const FOLD = {rs: 0.3, re: 1.62, rf: 0.42, ls: 0.38, le: 1.55, lf: 0.42};
+// Hugging yourself: the same, a little higher and tighter.
+const HUG = {rs: 0.45, re: 1.9, rf: 0.36, ls: 0.5, le: 1.85, lf: 0.36};
 
 export const ACTIONS: Record<string, Action> = {
 	idle: {frames: 96, loop: true, keys: [k({}), k({y: -0.03, lean: 0.05, lh: 0.12, lk: -0.2, rh: -0.1, rk: -0.1, ls: -0.12, rs: 0.14, head: 0.05})]},
@@ -97,6 +102,41 @@ export const ACTIONS: Record<string, Action> = {
 		frames: 20, loop: false,
 		keys: [k({}), k({at: 0.35, y: -0.14, lk: -0.5, rk: -0.45, lh: 0.3, rh: 0.25, lean: 0.2, rs: 0.3, re: 1.6, ls: -0.3, le: 0.8}), k({at: 0.55, snap: true, rs: 2.95, re: 0.08, ls: -0.7, le: 0.9, head: -0.2, y: 0.08, lean: -0.08}), k({at: 1, rs: 2.85, re: 0.1, ls: -0.6, le: 0.8, head: -0.15, y: 0.04})],
 	},
+	// Everyday acting, so a character can perform what the narration says. Arm angles for "hand to ear"
+	// and "arms crossed" were solved for the flat rig's proportions (Person.tsx).
+	look_around: {frames: 150, loop: true, keys: [k({head: -0.28, lean: -0.04}), k({head: 0.18}), k({head: -0.08, lean: 0.05}), k({head: 0.3, lean: 0.02})]},
+	listen: {frames: 90, loop: true, keys: [k({lean: 0.22, head: 0.08, rs: 2.5, re: 2.0, ls: 0.3, le: 0.5}), k({lean: 0.26, head: 0.14, rs: 2.45, re: 2.05, ls: 0.32, le: 0.55})]},
+	phone: {frames: 70, loop: true, keys: [k({rs: 2.1, re: 2.25, head: 0.06, ls: 0.15, le: 0.6}), k({rs: 2.06, re: 2.3, head: -0.04, ls: 0.2, le: 0.7, lean: 0.04})]},
+	knock: {frames: 12, loop: true, keys: [k({rs: 1.4, re: 1.2, lean: 0.08, head: 0.04}), k({at: 0.5, snap: true, rs: 1.58, re: 0.65, lean: 0.12, head: 0.06})]},
+	push: {
+		frames: 40, loop: true,
+		keys: [k({lean: 0.5, y: -0.06, rs: 1.45, re: 0.15, ls: 1.35, le: 0.2, lh: -0.55, lk: -0.2, rh: 0.45, rk: -0.35, head: -0.1}), k({lean: 0.58, y: -0.09, rs: 1.4, re: 0.3, ls: 1.3, le: 0.35, lh: -0.62, lk: -0.15, rh: 0.5, rk: -0.45, head: -0.05})],
+	},
+	pick_up: {
+		frames: 36, loop: false, then: 'idle',
+		keys: [k({}), k({at: 0.45, lean: 1.1, y: -0.12, lh: 0.55, rh: 0.5, lk: -0.7, rk: -0.7, rs: 0.9, re: 0.2, ls: 0.8, le: 0.2, head: 0.2}), k({at: 0.65, lean: 1.05, y: -0.12, lh: 0.55, rh: 0.5, lk: -0.7, rk: -0.7, rs: 1.0, re: 0.6, ls: 0.9, le: 0.6, head: 0.15}), k({at: 1, rs: 0.7, re: 1.3, ls: 0.6, le: 1.3})],
+	},
+	peek: {frames: 80, loop: true, keys: [k({lean: 0.3, head: -0.05, y: -0.04, rs: 0.6, re: 1.2, ls: 0.4, le: 1.0}), k({lean: 0.34, head: -0.02, y: -0.05, rs: 0.62, re: 1.15, ls: 0.42, le: 1.05})]},
+	crouch: {frames: 14, loop: false, keys: [k({}), k({at: 1, y: -0.38, lh: 1.25, lk: -2.0, rh: 0.55, rk: -1.5, lean: 0.4, rs: 0.9, re: 0.9, ls: 0.6, le: 1.1, head: -0.2})]},
+	hands_on_head: {frames: 16, loop: false, keys: [k({}), k({at: 1, rs: 2.9, re: 2.2, ls: 2.8, le: 2.3, head: 0.3, lean: 0.12})]},
+	arms_crossed: {frames: 12, loop: false, keys: [k({}), k({at: 1, ...FOLD, head: -0.05, lean: -0.02})]},
+	shiver: {frames: 4, loop: true, keys: [k({...HUG, lean: 0.12, head: 0.15, y: -0.02}), k({...HUG, rs: HUG.rs + 0.05, ls: HUG.ls + 0.05, lean: 0.14, head: 0.18, y: -0.025})]},
+	nod: {frames: 26, loop: false, then: 'idle', keys: [k({}), k({at: 0.3, head: 0.35}), k({at: 0.55, head: -0.02}), k({at: 0.8, head: 0.3}), k({at: 1})]},
+	wave: {frames: 14, loop: true, keys: [k({rs: 2.7, re: 0.5}), k({rs: 2.6, re: 1.2})]},
+	write: {frames: 20, loop: true, keys: [k({rs: 1.0, re: 1.0, head: 0.35, lean: 0.2}), k({rs: 1.05, re: 0.85, head: 0.36, lean: 0.2})]},
+	type: {frames: 8, loop: true, keys: [k({rs: 1.1, re: 0.8, ls: 1.0, le: 0.85, head: 0.2, lean: 0.1}), k({rs: 1.05, re: 0.9, ls: 1.05, le: 0.8, head: 0.2, lean: 0.1})]},
+	drink: {frames: 60, loop: true, keys: [k({rs: 2.0, re: 2.6, head: -0.3}), k({rs: 2.1, re: 2.55, head: -0.36})]},
+	search: {frames: 24, loop: true, keys: [k({lean: 0.7, y: -0.06, lk: -0.3, rk: -0.3, rs: 0.9, re: 0.4, ls: 0.6, le: 0.6, head: 0.3}), k({lean: 0.7, y: -0.06, lk: -0.3, rk: -0.3, rs: 0.6, re: 0.6, ls: 0.9, le: 0.4, head: 0.32})]},
+	// on the back, arms resting along the body, near hand on the belly, one knee soft, head sunk in the pillow
+	// hands: taking keys off a hook, handing something over, checking a drip
+	reach: {frames: 16, loop: false, keys: [k({}), k({at: 1, rs: 1.35, re: 0.25, lean: 0.1, head: 0.04, ls: 0.2, le: 0.5})]},
+	// holding something against the chest with the near hand (a box, a jug, an IV bag); far arm relaxed
+	carry: {frames: 12, loop: false, keys: [k({}), k({at: 1, rs: 0.55, re: 1.75, rf: 0.7, ls: 0.4, le: 1.6, lf: 0.7, lean: -0.02})]},
+	// looking at something in the hand: a phone screen, a note, a badge
+	read: {frames: 14, loop: false, keys: [k({}), k({at: 1, rs: 0.75, re: 1.55, head: 0.32, lean: 0.06, ls: 0.3, le: 0.8})]},
+	// near wrist raised, head down to it, far fingers tapping the watch face
+	check_watch: {frames: 18, loop: true, keys: [k({rs: 0.55, re: 1.75, rf: 0.8, ls: 0.75, le: 1.5, head: 0.3, lean: 0.04}), k({rs: 0.55, re: 1.75, rf: 0.8, ls: 0.85, le: 1.65, head: 0.32, lean: 0.04})]},
+	sleep: {frames: 24, loop: false, keys: [k({}), k({at: 1, rot: 1.57, ls: 0.04, le: 0.08, rs: 0.1, re: 0.22, lh: 0.02, lk: -0.04, rh: 0.12, rk: -0.22, head: -0.12})]},
 };
 
 const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;

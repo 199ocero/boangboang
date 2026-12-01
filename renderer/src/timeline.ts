@@ -1,7 +1,7 @@
 import type {Episode, Scene} from './schema';
 
 export const FPS = 30;
-export const CARD_FRAMES = 45; // chapter title card before each chapter's narration
+export const CARD_FRAMES = 90; // chapter intro before each chapter's narration (ui/Card.tsx CHAPTER_FRAMES)
 const WORD_SEC = 0.4; // ~150 wpm, matches the reference; used only before `boang voice` has run
 const SCENE_GAP = 0.3;
 

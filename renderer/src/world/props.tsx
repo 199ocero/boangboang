@@ -1,91 +1,90 @@
+// Flat 2D props, drawn just behind the actors. Origin = ground at the prop's x.
 import React from 'react';
 import {sample} from '../rig/actions';
-import {Avatar} from '../rig/StickAvatar';
-import {Box, rand} from './three';
+import {Person} from '../rig/Person';
+import {rand} from '../theme/kit';
 
-const Wheel: React.FC<{p: [number, number, number]; r: number; w: number}> = ({p, r, w}) => (
-	<mesh position={p} rotation={[Math.PI / 2, 0, 0]} castShadow>
-		<cylinderGeometry args={[r, r, w, 20]} />
-		<meshStandardMaterial color="#222024" roughness={0.8} />
-	</mesh>
-);
+const Wheel: React.FC<{x: number; r: number}> = ({x, r}) => <circle cx={x} cy={-r} r={r} fill="#1e1c20" stroke="#4a4850" strokeWidth={r * 0.35} />;
 
 const Cart: React.FC = () => (
-	<group position={[0, 0, -0.9]}>
-		<Box p={[0, 0.85, 0]} s={[1.3, 0.7, 0.8]} color="#b4bec4" opacity={0.35} rough={0.3} shadow={false} />
-		{[-0.65, 0.65].map((x) => (
-			<group key={x}>
-				<Box p={[x, 0.85, 0.4]} s={[0.04, 0.7, 0.04]} color="#8b959b" metal={0.8} rough={0.3} />
-				<Box p={[x, 0.85, -0.4]} s={[0.04, 0.7, 0.04]} color="#8b959b" metal={0.8} rough={0.3} />
-				<Box p={[x * 0.85, 0.3, 0]} s={[0.04, 0.5, 0.04]} color="#8b959b" metal={0.8} />
-			</group>
-		))}
-		<Box p={[0, 1.2, 0]} s={[1.34, 0.04, 0.84]} color="#8b959b" metal={0.8} rough={0.3} />
-		<Box p={[-0.85, 1.35, 0]} s={[0.06, 0.06, 0.9]} color="#c9573f" />
-		{[-0.5, 0.5].map((x) => [-0.3, 0.3].map((z) => <Wheel key={`${x}${z}`} p={[x, 0.08, z]} r={0.08} w={0.06} />))}
-	</group>
+	<g>
+		<path d="M-110 -250 L120 -250 L100 -110 L-80 -110 Z" fill="#8a949a" opacity={0.25} />
+		<g stroke="#9aa4aa" strokeWidth={5} fill="none">
+			<path d="M-110 -250 L120 -250 L100 -110 L-80 -110 Z" />
+			{[-60, -10, 40, 90].map((x) => (
+				<line key={x} x1={x} y1={-250} x2={x * 0.9} y2={-110} />
+			))}
+			<line x1={-100} y1={-180} x2={110} y2={-180} />
+			<path d="M-110 -250 L-150 -290 L-170 -290" strokeWidth={8} />
+			<path d="M-80 -110 L-70 -40 L100 -40 L100 -110" />
+		</g>
+		<rect x={-180} y={-298} width={34} height={14} rx={5} fill="#c9573f" />
+		<Wheel x={-60} r={16} />
+		<Wheel x={90} r={16} />
+	</g>
 );
 
 const Crate: React.FC = () => (
-	<group position={[0, 0.45, -0.8]}>
-		<Box s={[0.9, 0.9, 0.9]} color="#c49a6c" />
-		{[-0.3, 0, 0.3].map((y) => (
-			<Box key={y} p={[0, y, 0.46]} s={[0.92, 0.05, 0.03]} color="#9b7650" />
+	<g>
+		<rect x={-70} y={-130} width={140} height={130} fill="#a07a50" />
+		{[-118, -78, -38].map((y) => (
+			<rect key={y} x={-70} y={y} width={140} height={6} fill="#7a5a38" />
 		))}
-	</group>
+		<path d="M-66 -4 L66 -126" stroke="#7a5a38" strokeWidth={10} />
+		<rect x={-70} y={-130} width={140} height={130} fill="none" stroke="#6a4a2c" strokeWidth={8} />
+	</g>
 );
 
 const Barricade: React.FC = () => (
-	<group position={[0, 0, -0.9]}>
-		{[0.35, 0.9, 1.45].map((y, i) => (
-			<Box key={y} p={[0, y, 0.12]} s={[2.4, 0.3, 0.12]} r={[0, 0, (i - 1) * 0.12]} color="#a07a50" />
+	<g>
+		{[-110, 110].map((x) => (
+			<rect key={x} x={x - 12} y={-260} width={24} height={260} fill="#5e4430" />
 		))}
-		{[-0.9, 0.9].map((x) => (
-			<Box key={x} p={[x, 0.9, 0]} s={[0.18, 1.8, 0.18]} color="#7c5c3e" />
+		{[-60, -140, -215].map((y, i) => (
+			<rect key={y} x={-170} y={y - 18} width={340} height={36} rx={4} transform={`rotate(${(i - 1) * 6} 0 ${y})`} fill={i % 2 ? '#9a7450' : '#8a6644'} />
 		))}
-	</group>
+	</g>
 );
 
 const Car: React.FC = () => (
-	<group position={[0, 0, -1.4]}>
-		<Box p={[0, 0.6, 0]} s={[3.9, 0.75, 1.8]} color="#c9473a" rough={0.35} metal={0.2} />
-		<Box p={[-0.2, 1.3, 0]} s={[2.1, 0.7, 1.6]} color="#c9473a" rough={0.35} metal={0.2} />
-		<Box p={[-0.2, 1.3, 0]} s={[2.0, 0.55, 1.65]} color="#9fc3d8" rough={0.1} metal={0.3} />
-		<Box p={[1.96, 0.7, 0.55]} s={[0.04, 0.18, 0.35]} color="#fff6d6" emissive={2} />
-		<Box p={[1.96, 0.7, -0.55]} s={[0.04, 0.18, 0.35]} color="#fff6d6" emissive={2} />
-		{[-1.25, 1.25].map((x) => [-0.85, 0.85].map((z) => <Wheel key={`${x}${z}`} p={[x, 0.36, z]} r={0.36} w={0.3} />))}
-	</group>
+	<g>
+		<path d="M-270 -60 L-270 -120 Q-260 -140 -200 -146 L-120 -150 L-60 -220 L120 -222 L190 -150 L250 -140 Q275 -130 274 -100 L274 -60 Z" fill="#9a3a30" />
+		<path d="M-44 -206 L106 -208 L160 -152 L-90 -150 Z" fill="#1e2630" />
+		<rect x={28} y={-208} width={10} height={58} fill="#9a3a30" />
+		<rect x={240} y={-130} width={30} height={16} rx={4} fill="#f0e2b8" />
+		<rect x={-270} y={-120} width={18} height={18} rx={3} fill="#b02a20" />
+		<Wheel x={-160} r={46} />
+		<Wheel x={170} r={46} />
+	</g>
 );
 
 const DULL = ['#6f6658', '#56656e', '#7d6f52', '#635670', '#6e524a', '#4f5f4a'];
 const ZombieCrowd: React.FC<{frame: number}> = ({frame}) => (
-	<group>
-		{Array.from({length: 11}, (_, i) => {
+	<g style={{filter: 'brightness(0.6) saturate(0.8)'}}>
+		{Array.from({length: 9}, (_, i) => {
 			const r = rand(i + 41);
 			const idle = sample('idle', frame * (0.6 + r) + i * 17);
 			return (
-				<Avatar
-					key={i}
-					cast={{id: `z${i}`, name: '', hat: 'none', skin: 'zombie', color: DULL[i % DULL.length]}}
-					pose={{...idle, ls: 1.4 + r * 0.25, le: 0.15, rs: 1.3 + Math.sin(frame * 0.1 + i) * 0.1, re: 0.2, lean: 0.15 + r * 0.1, head: 0.2 * Math.sin(frame * 0.07 + i)}}
-					x={-3.2 + i * 0.62 + r * 0.3}
-					z={-1.2 - rand(i + 3) * 2.2}
-					facing={1}
-					rotY={(r - 0.5) * 0.9}
-					expression="neutral"
-					scale={0.9 + r * 0.15}
-				/>
+				<g key={i} transform={`translate(${-420 + i * 105 + r * 40} ${-6 - rand(i + 3) * 14})`}>
+					<Person
+						cast={{id: `z${i}`, name: '', hat: 'none', skin: 'zombie', color: DULL[i % DULL.length]}}
+						pose={{...idle, ls: 1.4 + r * 0.25, le: 0.15, rs: 1.3 + Math.sin(frame * 0.1 + i) * 0.1, re: 0.2, lean: 0.15 + r * 0.1, head: 0.2 * Math.sin(frame * 0.07 + i)}}
+						facing={r > 0.3 ? 1 : -1}
+						expression="neutral"
+						scale={0.78 + r * 0.12}
+					/>
+				</g>
 			);
 		})}
-	</group>
+	</g>
 );
 
-export const Prop: React.FC<{kind: string; x: number; frame: number}> = ({kind, x, frame}) => (
-	<group position={[x, 0, 0]}>
+export const Prop: React.FC<{kind: string; frame: number}> = ({kind, frame}) => (
+	<>
 		{kind === 'cart' && <Cart />}
 		{kind === 'crate' && <Crate />}
 		{kind === 'barricade' && <Barricade />}
 		{kind === 'car' && <Car />}
 		{kind === 'zombie_crowd' && <ZombieCrowd frame={frame} />}
-	</group>
+	</>
 );

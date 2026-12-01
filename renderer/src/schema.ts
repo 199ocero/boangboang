@@ -12,6 +12,9 @@ export const CastMember = z.object({
 	hat: e('hats'),
 	color: z.string(), // stick figure colour, hex
 	skin: e('skins'),
+	size: opt(z.number()), // 1 = adult; a child is ~0.78
+	hair: opt(e('hairs')), // long / bun read as a woman, messy / buzz as a man or boy
+	outfit: opt(e('outfits')), // work clothes: lab_coat (doctor), scrubs (nurse), gown (patient); else hoodie, jacket, tee
 });
 
 export const Actor = z.object({
@@ -20,6 +23,7 @@ export const Actor = z.object({
 	facing: z.union([z.literal(1), z.literal(-1)]),
 	action: e('actions'),
 	expression: e('expressions'),
+	hold: opt(z.string()), // a detail id the actor starts holding (phone, keys, capsule)
 });
 
 export const SystemEvent = z.object({
@@ -35,8 +39,11 @@ export const Beat = z.object({
 	expression: opt(e('expressions')),
 	x: opt(z.number()), // walk/run to this x
 	fx: opt(e('fx')),
-	sfx: opt(z.string()), // prompt for ElevenLabs sound generation
+	sfx: opt(z.string()), // sound cue description: `boang sfx` picks it from earshot, else ElevenLabs
 	sfx_file: opt(z.string()), // filled by `boang sfx`
+	sfx_dur: opt(z.number()), // seconds: cut the sound there (a drill burst, not the whole file)
+	prop: opt(z.string()), // cue a detail prop in this scene: its next step starts on this word
+	hold: opt(z.string()), // the actor now holds this detail ("none" = empty hands)
 	system: opt(SystemEvent),
 });
 
@@ -51,11 +58,11 @@ export const Scene = z.object({
 	narration: z.string(),
 	tone: opt(e('tones')), // narrator delivery, sent to ElevenLabs v3 as an audio tag
 	kind: e('kinds'),
-	set: e('sets'),
+	set: z.string(), // a location id from the episode's own components (episodes/<slug>/components/sets.tsx)
 	camera: e('camera_moves'),
-	focus: opt(z.string()), // actor id for closeups
+	focus: opt(z.string()), // closeups: an actor id (their face) or a detail prop id (an insert shot of it)
 	actors: z.array(Actor),
-	props: z.array(z.object({kind: e('props'), x: z.number()})),
+	props: z.array(z.object({kind: z.string(), x: z.number()})), // a library prop or one of the episode's details
 	card: opt(Card),
 	beats: z.array(Beat),
 	// filled by `boang voice`: seconds relative to the chapter audio
@@ -68,10 +75,28 @@ export const Chapter = z.object({
 	scenes: z.array(Scene),
 	audio: opt(z.string()),
 	duration: opt(z.number()),
+	// the chapter's score: a licensed track (path in the episode folder) looped under it, credited in CREDITS.md
+	music: opt(z.object({file: z.string(), gain: opt(z.number()), trim: opt(z.number()), title: opt(z.string())})),
+});
+
+export const Location = z.object({
+	id: z.string(), // snake_case, used as `set` in scenes
+	name: z.string(), // shown on screen, e.g. "Ward 3 · St. Aldric's"
+	description: z.string(), // what the set designer draws: layout, key objects, light source
+});
+
+export const Detail = z.object({
+	id: z.string(), // snake_case, used as a prop kind / `hold` / `focus`
+	description: z.string(), // what it looks like, where it sits, and what each cue animates
 });
 
 export const Episode = z.object({
+	slug: opt(z.string()), // injected by `boang render`: picks episodes/<slug>/components
 	title: z.string(),
+	locations: opt(z.array(Location)),
+	details: opt(z.array(Detail)),
+	// the YouTube thumbnail: one tight shot (a scene's staging) + 2-3 huge words; rendered by `boang render`
+	thumbnail: opt(z.object({title: z.string(), sub: opt(z.string()), frame: opt(z.number()), camera: opt(z.object({x: z.number(), y: z.number(), zoom: z.number()})), scene: opt(Scene.partial({narration: true, beats: true}))})),
 	series: opt(z.string()),
 	cast: z.array(CastMember),
 	chapters: z.array(Chapter),
