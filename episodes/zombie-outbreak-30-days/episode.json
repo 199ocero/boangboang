@@ -12210,5 +12210,95 @@
                 }
             ]
         }
-    }
+    },
+    "shorts": [
+        {
+            "title": "The Nurse Who Knocked Every Night at 2 AM #zombie",
+            "hook": "She knows his name",
+            "clips": [
+                {
+                    "chapter": 0,
+                    "from": 11,
+                    "to": 13
+                },
+                {
+                    "chapter": 1,
+                    "from": 10,
+                    "to": 13,
+                    "bridge": "TWO DAYS LATER"
+                },
+                {
+                    "chapter": 2,
+                    "from": 3,
+                    "to": 4,
+                    "bridge": "OUTBREAK DAY · 7:00 PM"
+                },
+                {
+                    "chapter": 3,
+                    "from": 5,
+                    "to": 13,
+                    "bridge": "DAY SIX · 2:00 AM"
+                }
+            ]
+        },
+        {
+            "title": "The Voicemail From Inside the Hospital Morgue #zombie",
+            "hook": "Chain the morgue doors",
+            "clips": [
+                {
+                    "chapter": 0,
+                    "from": 4,
+                    "to": 6
+                },
+                {
+                    "chapter": 4,
+                    "from": 0,
+                    "to": 1,
+                    "bridge": "29 DAYS LATER"
+                },
+                {
+                    "chapter": 4,
+                    "from": 9,
+                    "to": 9
+                },
+                {
+                    "chapter": 4,
+                    "from": 11,
+                    "to": 13
+                },
+                {
+                    "chapter": 4,
+                    "from": 16,
+                    "to": 22
+                }
+            ]
+        },
+        {
+            "title": "3 Rules That Kept Us Alive in a Zombie Hospital #zombie",
+            "hook": "Do not answer call bells",
+            "clips": [
+                {
+                    "chapter": 2,
+                    "from": 0,
+                    "to": 2
+                },
+                {
+                    "chapter": 2,
+                    "from": 5,
+                    "to": 12
+                },
+                {
+                    "chapter": 4,
+                    "from": 0,
+                    "to": 1,
+                    "bridge": "24 DAYS LATER"
+                },
+                {
+                    "chapter": 4,
+                    "from": 4,
+                    "to": 8
+                }
+            ]
+        }
+    ]
 }

@@ -100,6 +100,17 @@ export const Episode = z.object({
 	series: opt(z.string()),
 	cast: z.array(CastMember),
 	chapters: z.array(Chapter),
+	// YouTube Shorts cut from this episode (`boang shorts`): runs of scenes, re-framed natively for 9:16
+	shorts: opt(
+		z.array(
+			z.object({
+				title: z.string(), // the Short's upload title
+				hook: z.string(), // 2-5 huge words at the top for the first seconds
+				// 0-based chapter, scenes from..to inclusive; `bridge` = a time-skip typed on black before this clip ("DAYS LATER · 2:00 AM")
+				clips: z.array(z.object({chapter: z.number().int().min(0), from: z.number().int().min(0), to: z.number().int().min(0), bridge: opt(z.string())})),
+			}),
+		),
+	),
 });
 
 export type Episode = z.infer<typeof Episode>;

@@ -27,7 +27,8 @@ const SUDDEN = /knock|bang|slam|crash|thud|shatter|scream|crack|snap|bell|buzz|a
 
 /** 2D camera: framing from `kind`, movement from `camera`, nerves from `tone`, a punch-in on reactions. */
 type Insert = {x: number; y: number; zoom: number}; // a closeup on a detail prop: world point + zoom
-function cameraAt(t: TimedScene, f: number, actors: ActorState[], focus: ActorState | undefined, react: number, insert?: Insert, k = 1): Cam {
+type Aim = {x: number; zoom: number; h: number}; // portrait framing (Shorts): see portraitAim
+function cameraAt(t: TimedScene, f: number, actors: ActorState[], focus: ActorState | undefined, react: number, insert?: Insert, k = 1, aim?: Aim): Cam {
 	const {kind, camera, tone} = t.scene;
 	const p = ease(f / t.frames);
 	const nerves = NERVY.includes(tone ?? '') ? 2.2 : tone === 'ominous' ? 1.5 : tone === 'calm' ? 0.6 : 1;
@@ -37,13 +38,19 @@ function cameraAt(t: TimedScene, f: number, actors: ActorState[], focus: ActorSt
 	const roll = (tone === 'ominous' || tone === 'scared' ? 1.2 * Math.sin(f * 0.02) : 0) + (camera === 'orbit' ? (p - 0.5) * 3 : 0);
 	const punch = 1 + 0.07 * react;
 	const pan = camera === 'pan_left' ? 1 - 2 * p : camera === 'pan_right' ? 2 * p - 1 : camera === 'orbit' ? p - 0.5 : 0;
+	const tall = aim ? 1.15 : 1; // a narrow frame: closeups sit a little tighter so the face or object fills it
 	if (kind === 'closeup' && insert) {
-		const zoom = insert.zoom * (camera === 'slow_push' ? 0.92 + 0.12 * p : camera === 'zoom_out' ? 1.1 - 0.15 * p : 1);
+		const zoom = tall * insert.zoom * (camera === 'slow_push' ? 0.92 + 0.12 * p : camera === 'zoom_out' ? 1.1 - 0.15 * p : 1);
 		return {x: insert.x + pan * 30 + dx * 0.5, y: insert.y + dy * 0.5, zoom: zoom * punch, roll};
 	}
 	if (kind === 'closeup' && focus) {
 		const zoom = camera === 'slow_push' ? 1.9 + 0.4 * p : camera === 'zoom_out' ? 2.35 - 0.5 * p : 2.1;
-		return {x: X(focus.x) + focus.facing * 20 + pan * 50 + dx, y: GROUND - headY(focus.pose) * k + 90 + dy, zoom: zoom * punch, roll};
+		return {x: X(focus.x) + focus.facing * 20 + pan * 50 + dx, y: GROUND - headY(focus.pose) * k + 90 + dy, zoom: tall * zoom * punch, roll};
+	}
+	if (aim) {
+		// portrait wide: aim at the story's subject, keep the moves; the ground sits ~2/3 down the tall frame
+		const zoom = aim.zoom * (camera === 'slow_push' ? 1 + 0.12 * p : camera === 'zoom_out' ? 1.15 - 0.15 * p : 1) * punch;
+		return {x: aim.x - pan * 60 + dx, y: GROUND - (0.16 * aim.h) / zoom + dy, zoom, roll};
 	}
 	const mid = actors.length ? actors.reduce((s, a) => s + X(a.x), 0) / actors.length : 960;
 	const mover = actors.find((a) => a.action === 'walk' || a.action === 'run');
@@ -52,10 +59,44 @@ function cameraAt(t: TimedScene, f: number, actors: ActorState[], focus: ActorSt
 	if (camera === 'zoom_out') return {x: follow(lerp(mid, 960, p)) + dx, y: lerp(610, 540, p) + dy, zoom: (1.25 - 0.25 * p) * punch, roll};
 	return {x: follow(960 - pan * 130) + dx, y: 540 + dy, zoom: (pan ? 1.1 : 1.03) * punch, roll};
 }
-const toScreen = (cam: Cam, x: number, y: number) => [960 + (x - cam.x) * cam.zoom, 540 + (y - cam.y) * cam.zoom];
+
+/**
+ * Portrait (Shorts) wide shots: a 9:16 frame can't hold the whole 16:9 room, so it frames whoever or whatever the
+ * story is on right now: the actors and props cued in the last 2 s, plus anyone walking (else the focus). Then it
+ * keeps as much of the rest of the shot as fits (the actors, or the props when nobody is there), nearest first, so a
+ * crowd stays in frame while the bell it turns to rings. Each cue starts an
+ * 18-frame ease toward the new framing (a pure function of the frame, like everything else).
+ */
+function portraitAim(beats: TimedBeat[], f: number, at: Record<string, ActorState>, props: {kind: string; x: number}[], details: Record<string, DetailDef>, focusId: string, w: number, h: number): Aim {
+	const HOLD = 60, BLEND = 18, MIN = 0.95, MAX = 1.35, PAD = 260;
+	const propX = (kind: string) => props.filter((p) => p.kind === kind).map((p) => X(p.x) + (details[kind]?.focus?.x ?? 0));
+	const cued = beats.filter((b) => (b.actor && at[b.actor]) || (b.prop && propX(b.prop).length));
+	const walkers = Object.values(at).filter((a) => a.action === 'walk' || a.action === 'run').map((a) => X(a.x));
+	const target = (g: number) => {
+		const recent = cued.filter((b) => b.frame <= g && g - b.frame < HOLD).sort((a, b) => b.frame - a.frame); // newest first
+		const now = [...recent.flatMap((b) => [...(b.actor && at[b.actor] ? [X(at[b.actor].x)] : []), ...(b.prop ? propX(b.prop) : [])]), ...walkers];
+		const actors = Object.values(at).map((a) => X(a.x));
+		const rest = actors.length ? actors : props.map((p) => X(p.x));
+		const lead = now[0] ?? (at[focusId] ? X(at[focusId].x) : rest[0] ?? 960);
+		let lo = lead, hi = lead;
+		for (const x of [...now, ...rest.sort((a, b) => Math.abs(a - lead) - Math.abs(b - lead))])
+			if (Math.max(hi, x) - Math.min(lo, x) + PAD <= w / MIN) [lo, hi] = [Math.min(lo, x), Math.max(hi, x)];
+		return {x: (lo + hi) / 2, zoom: Math.min(MAX, Math.max(MIN, (0.8 * w) / (hi - lo + PAD)))};
+	};
+	const keys = [...new Set([0, ...cued.flatMap((b) => [b.frame, b.frame + HOLD])])].filter((k) => k <= f).sort((a, b) => a - b);
+	let from = target(0), to = from, start = 0;
+	const at_ = (g: number) => {
+		const u = ease((g - start) / BLEND);
+		return {x: lerp(from.x, to.x, u), zoom: lerp(from.zoom, to.zoom, u)};
+	};
+	for (const k of keys.slice(1)) [from, to, start] = [at_(k), target(k), k];
+	return {...at_(f), h};
+}
+
+const toScreen = (cam: Cam, x: number, y: number, w = 1920, h = 1080) => [w / 2 + (x - cam.x) * cam.zoom, h / 2 + (y - cam.y) * cam.zoom];
 /** The camera transform for a depth layer: k < 1 is farther (moves and zooms less), k > 1 is nearer. */
-const layer = (cam: Cam, k: number) =>
-	`translate(960 540) rotate(${cam.roll}) scale(${1 + (cam.zoom - 1) * k}) translate(${-(960 + (cam.x - 960) * k)} ${-(540 + (cam.y - 540) * k)})`;
+const layer = (cam: Cam, k: number, w = 1920, h = 1080) =>
+	`translate(${w / 2} ${h / 2}) rotate(${cam.roll}) scale(${1 + (cam.zoom - 1) * k}) translate(${-(960 + (cam.x - 960) * k)} ${-(540 + (cam.y - 540) * k)})`;
 
 const chestY = (a?: ActorState) => GROUND - (a ? HIP + a.pose.y * U + 110 : 340);
 
@@ -139,7 +180,8 @@ const Glowing: React.FC<{b: TimedBeat; f: number; at?: ActorState; seed: number}
 
 export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Record<string, SetDef>; details?: Record<string, DetailDef>; location?: string; still?: boolean; cam?: {x: number; y: number; zoom: number}}> = ({t, cast, sets, details = {}, location, still, cam: fixed}) => {
 	const f = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const {fps, width: W, height: H} = useVideoConfig();
+	const portrait = H > W; // a Short: same world, re-framed for 9:16
 	const id = useId().replace(/[^a-zA-Z0-9]/g, '');
 	const s = t.scene;
 	const beats: TimedBeat[] = s.beats.map((b) => ({...b, frame: t.words[Math.min(b.word, t.words.length - 1)] ?? 0}));
@@ -159,7 +201,7 @@ export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Recor
 	const insert = shot && fo ? {x: X(shot.x) + (fo.x ?? 0), y: GROUND - fo.y, zoom: fo.zoom} : undefined;
 	const focusId = s.focus ?? s.actors[0]?.id ?? '';
 	// a fixed camera (thumbnails) or the shot's own moves
-	const cam = fixed ? {...fixed, roll: 0} : cameraAt(t, f, states.map((x) => x.st), byId[focusId], react, insert, cast.find((m) => m.id === focusId)?.size ?? 1);
+	const cam = fixed ? {...fixed, roll: 0} : cameraAt(t, f, states.map((x) => x.st), byId[focusId], react, insert, cast.find((m) => m.id === focusId)?.size ?? 1, portrait ? portraitAim(beats, f, byId, s.props, details, focusId, W, H) : undefined);
 	const set = sets[s.set];
 	if (!set && s.kind !== 'card') throw new Error(`Scene uses set "${s.set}", which this episode's components don't define (${Object.keys(sets).join(', ')}).`);
 	const lighting = set?.light(f);
@@ -243,7 +285,7 @@ export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Recor
 		const low = cy > FLOOR - 120; // a light near the floor throws shadows up the wall behind
 		const ahead = cy > FLOOR; // ...and lays them back across the floor toward the wall
 		scene = (
-			<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute'}}>
+			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
 				<defs>
 					<filter id={`${id}soft`} x="-50%" y="-50%" width="200%" height="200%">
 						<feGaussianBlur stdDeviation={8} />
@@ -260,7 +302,7 @@ export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Recor
 						{people('#ffffff')}
 					</mask>
 				</defs>
-				<g transform={layer(cam, 1)}>
+				<g transform={layer(cam, 1, W, H)}>
 					<g filter={`url(#${id}dof)`}>
 						<Back frame={f} />
 					</g>
@@ -298,8 +340,9 @@ export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Recor
 						{beats.map((b, i) => (b.fx ? <Glowing key={i} b={b} f={f} at={b.actor ? byId[b.actor] : undefined} seed={i * 31 + 7} /> : null))}
 					</g>
 				</g>
-				{Fore && (
-					<g transform={layer(cam, 1.45)} filter={`url(#${id}fore)`}>
+				{/* foreground pieces are placed for the 16:9 frame's edges; a narrow frame that tracks the action would put them across faces */}
+				{Fore && !portrait && (
+					<g transform={layer(cam, 1.45, W, H)} filter={`url(#${id}fore)`}>
 						<Fore frame={f} />
 					</g>
 				)}
@@ -325,7 +368,7 @@ export const SceneView: React.FC<{t: TimedScene; cast: CastMember[]; sets: Recor
 				{beats.map((b, i) => {
 					if (b.fx !== 'damage_number' || f < b.frame || f > b.frame + 40) return null;
 					const at = b.actor ? byId[b.actor] : undefined;
-					const [x, y] = toScreen(cam, X(at?.x ?? 0), at ? GROUND - headY(at.pose) - 110 : 300);
+					const [x, y] = toScreen(cam, X(at?.x ?? 0), at ? GROUND - headY(at.pose) - 110 : 300, W, H);
 					const d = f - b.frame;
 					return (
 						<div key={i} style={{position: 'absolute', left: x, top: y - d * 2.5, transform: 'translate(-50%,-50%)', font: '900 80px "Arial Black", sans-serif', color: '#ff5a4a', WebkitTextStroke: '6px #2a1410', paintOrder: 'stroke', opacity: 1 - d / 40}}>

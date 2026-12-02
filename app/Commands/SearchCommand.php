@@ -38,6 +38,7 @@ class SearchCommand extends Command
             'voice' => 'voice',
             'sfx' => 'sound effects',
             'render' => 'render',
+            'shorts' => 'shorts (1-3 vertical clips from the finished episode)',
             'studio' => 'open in studio (preview)',
         ], default: $next === 'done' ? 'studio' : $next);
 

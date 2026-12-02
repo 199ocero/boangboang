@@ -12,9 +12,9 @@ class MakeCommand extends Command
         {--series=}
         {--minutes=10}
         {--yes : Do not pause to review the script}
-        {--from=sets : Start at this step (sets, voice, sfx or render)}';
+        {--from=sets : Start at this step (sets, voice, sfx, render or shorts)}';
 
-    protected $description = 'new → sets → voice → sfx → render';
+    protected $description = 'new → sets → voice → sfx → render → shorts';
 
     public function handle(): int
     {
@@ -31,7 +31,7 @@ class MakeCommand extends Command
             }
         }
 
-        $steps = ['sets', 'voice', 'sfx', 'render'];
+        $steps = ['sets', 'voice', 'sfx', 'render', 'shorts'];
         $from = array_search($this->option('from'), $steps, true);
         if ($from === false) {
             $this->error('--from must be one of: '.implode(', ', $steps));

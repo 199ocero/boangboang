@@ -10,6 +10,7 @@ You write one file: `episodes/<slug>/components/sets.tsx`. Return the whole file
 
 # The world
 - SVG, world pixels, y down. The wide shot frames x 0..1920, y 0..1080; draw from `L` to `R` (beyond the frame) and from y -600, so camera pans and pushes never reveal an edge.
+- Shorts re-frame the same sets for a tall 9:16 frame, which sees about y -400 to 1700: paint the wall from y -600 and the floor at least 900 deep below `FLOOR`.
 - The back wall meets the floor at `FLOOR` (860); actors' feet are at `GROUND` (895). An actor's x (-7..7) is at `X(x)` px. Put every object the location description places at an x where it says (use `X()`).
 - Keep the top-left corner (x < 580, y < 180) free of signs and text: the location lower-third is typed there. Same for the top-right corner (x > 1500, y < 180): the time chip.
 - Actors walk and stand in front of everything in `back`, between y ~330 and 895. Keep that band readable: no bright clutter right behind heads, no solid shapes in `glow` or `fore` that would cover a person.

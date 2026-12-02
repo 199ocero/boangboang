@@ -1,7 +1,7 @@
 // Full-screen cards in the show's "field log" look: black with film grain, viewfinder corners, mono labels,
 // condensed headlines, one emergency-red accent. Survival footage, not a storybook.
 import React from 'react';
-import {AbsoluteFill, Audio, Freeze, Sequence, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {KEYS} from '../theme/sfx';
 import {Grain} from './Grain';
 import type {Card} from '../schema';
@@ -14,23 +14,30 @@ const DIM = '#8b8f94';
 const RED = '#d0392b';
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (t) => 1 - (1 - t) ** 3});
 
-const Corner: React.FC<{x: 'left' | 'right'; y: 'top' | 'bottom'}> = ({x, y}) => (
-	<div style={{position: 'absolute', [x]: 70, [y]: 70, width: 46, height: 46, [`border${y === 'top' ? 'Top' : 'Bottom'}`]: `2px solid ${DIM}`, [`border${x === 'left' ? 'Left' : 'Right'}`]: `2px solid ${DIM}`, opacity: 0.6}} />
+/** Shorts (9:16): the app draws its own bar on top and title/buttons at the bottom, so cards keep inside a safe area. */
+const useTall = () => {
+	const {width, height} = useVideoConfig();
+	return height > width;
+};
+
+const Corner: React.FC<{x: 'left' | 'right'; y: 'top' | 'bottom'; tall: boolean}> = ({x, y, tall}) => (
+	<div style={{position: 'absolute', [x]: 70, [y]: tall ? (y === 'top' ? 220 : 440) : 70, width: 46, height: 46, [`border${y === 'top' ? 'Top' : 'Bottom'}`]: `2px solid ${DIM}`, [`border${x === 'left' ? 'Left' : 'Right'}`]: `2px solid ${DIM}`, opacity: 0.6}} />
 );
 
 const Frame: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const f = useCurrentFrame();
+	const tall = useTall();
 	const tc = `${String(Math.floor(f / 1800)).padStart(2, '0')}:${String(Math.floor(f / 30) % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
 	return (
 		<AbsoluteFill style={{background: '#0b0c0d'}}>
 			{children}
 			<Grain amount={0.09} />
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%)'}} />
-			<Corner x="left" y="top" />
-			<Corner x="right" y="top" />
-			<Corner x="left" y="bottom" />
-			<Corner x="right" y="bottom" />
-			<div style={{position: 'absolute', right: 130, top: 84, font: `400 22px ${MONO}`, color: DIM, letterSpacing: 3, display: 'flex', alignItems: 'center', gap: 12}}>
+			<Corner x="left" y="top" tall={tall} />
+			<Corner x="right" y="top" tall={tall} />
+			<Corner x="left" y="bottom" tall={tall} />
+			<Corner x="right" y="bottom" tall={tall} />
+			<div style={{position: 'absolute', right: 130, top: tall ? 234 : 84, font: `400 22px ${MONO}`, color: DIM, letterSpacing: 3, display: 'flex', alignItems: 'center', gap: 12}}>
 				<span style={{width: 12, height: 12, borderRadius: 6, background: RED, opacity: Math.floor(f / 15) % 2 ? 0.25 : 1}} />
 				{tc}
 			</div>
@@ -57,13 +64,14 @@ function countUp(heading: string, t: number) {
 
 export const CardView: React.FC<{card: Card}> = ({card}) => {
 	const f = useCurrentFrame();
+	const tall = useTall();
 	if (card.style === 'note') {
 		// a transcript: the line types out like an intercepted message
 		const shown = Math.min(card.heading.length, Math.floor(Math.max(0, f - 6) * 1.3));
 		const done = shown >= card.heading.length;
 		return (
 			<Frame>
-				<AbsoluteFill style={{justifyContent: 'center', padding: '0 260px'}}>
+				<AbsoluteFill style={{justifyContent: 'center', padding: tall ? '0 90px' : '0 260px'}}>
 					<div style={{borderLeft: `6px solid ${RED}`, paddingLeft: 48}}>
 						<div style={{display: 'flex', alignItems: 'center', gap: 22}}>
 							<Label text={card.kicker} f={f} />
@@ -73,7 +81,7 @@ export const CardView: React.FC<{card: Card}> = ({card}) => {
 								))}
 							</div>
 						</div>
-						<div style={{font: `600 84px ${SANS}`, color: BONE, margin: '26px 0 22px', lineHeight: 1.1, minHeight: 92}}>
+						<div style={{font: `600 ${tall ? 76 : 84}px ${SANS}`, color: BONE, margin: '26px 0 22px', lineHeight: 1.1, minHeight: tall ? 3 * 84 : 92}}>
 							{card.heading.slice(0, shown)}
 							<span style={{color: RED, opacity: !done || Math.floor(f / 12) % 2 ? 1 : 0}}>▍</span>
 						</div>
@@ -87,12 +95,12 @@ export const CardView: React.FC<{card: Card}> = ({card}) => {
 	const stat = card.style === 'stat';
 	return (
 		<Frame>
-			<AbsoluteFill style={{justifyContent: 'center', paddingLeft: 200}}>
+			<AbsoluteFill style={{justifyContent: 'center', paddingLeft: tall ? 90 : 200, paddingRight: tall ? 90 : 0}}>
 				<Label text={card.kicker} f={f} />
-				<div style={{font: `700 ${stat ? 300 : 176}px ${HEAD}`, color: BONE, textTransform: 'uppercase', letterSpacing: 2, lineHeight: 0.92, margin: '30px 0 10px', clipPath: `inset(-20px ${100 - reveal * 100}% -20px 0)`, transform: `translateY(${(1 - reveal) * 14}px)`}}>
+				<div style={{font: `700 ${stat ? (tall ? 210 : 300) : tall ? 150 : 176}px ${HEAD}`, color: BONE, textTransform: 'uppercase', letterSpacing: 2, lineHeight: 0.92, margin: '30px 0 10px', clipPath: `inset(-20px ${100 - reveal * 100}% -20px 0)`, transform: `translateY(${(1 - reveal) * 14}px)`}}>
 					{stat ? countUp(card.heading, ease(f, 4, 30)) : card.heading}
 				</div>
-				<div style={{height: 2, width: 560 * ease(f, 12, 30), background: BONE, opacity: 0.45, margin: '18px 0 24px'}} />
+				<div style={{height: 2, width: (tall ? 420 : 560) * ease(f, 12, 30), background: BONE, opacity: 0.45, margin: '18px 0 24px'}} />
 				{card.body && <div style={{font: `400 30px ${MONO}`, color: DIM, letterSpacing: 2, opacity: ease(f, 20, 32)}}>{card.body}</div>}
 			</AbsoluteFill>
 		</Frame>

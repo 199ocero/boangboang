@@ -160,7 +160,26 @@ it('reads the next pipeline step from what is on disk', function () {
     expect(Episode::next('ep'))->toBe('render');
 
     touch("$dir/out.mp4", time() + 5);
+    expect(Episode::next('ep'))->toBe('shorts');
+
+    mkdir("$dir/shorts");
+    touch("$dir/shorts/1.mp4");
     expect(Episode::next('ep'))->toBe('done');
 
     $this->artisan('make ep --from=nope')->assertFailed();
+});
+
+it('rejects shorts that point at missing scenes or run too long', function () {
+    $ch = fn (int $n, float $sec) => ['title' => 'c', 'duration' => $n * $sec, 'scenes' => array_map(fn ($i) => ['start' => $i * $sec] + scene('Line.'), range(0, $n - 1))];
+    $ep = ['chapters' => [$ch(20, 5.0)]]; // twenty 5 s scenes
+    $ep['chapters'][] = $ch(20, 5.0);
+    $ok = ['title' => 'T #x', 'hook' => 'She knows', 'clips' => [['chapter' => 0, 'from' => 2, 'to' => 9], ['chapter' => 1, 'from' => 0, 'to' => 3, 'bridge' => 'DAYS LATER']]]; // 40 + 20 s
+
+    expect(App\Commands\ShortsCommand::problems($ep, [$ok]))->toBe([])
+        ->and(App\Commands\ShortsCommand::problems($ep, [['clips' => [['chapter' => 0, 'from' => 18, 'to' => 22]]] + $ok]))->toContain('Short 1: chapter 0 has no scenes 18..22.')
+        ->and(App\Commands\ShortsCommand::problems($ep, [['clips' => [['chapter' => 0, 'from' => 0, 'to' => 4]]] + $ok])[0])->toContain('runs 25s')
+        ->and(App\Commands\ShortsCommand::problems($ep, [['clips' => [['chapter' => 2, 'from' => 0, 'to' => 0]]] + $ok]))->toContain('Short 1: chapter 2 has no scenes 0..0.')
+        ->and(App\Commands\ShortsCommand::problems($ep, [['clips' => [$ok['clips'][0], ['bridge' => ''] + $ok['clips'][1]]] + $ok])[0])->toContain('without a `bridge`')
+        ->and(App\Commands\ShortsCommand::problems($ep, [['clips' => [$ok['clips'][1], $ok['clips'][0]]] + $ok])[0])->toContain('story order')
+        ->and(App\Commands\ShortsCommand::problems($ep, []))->toBe(['Pick 1-3 shorts.']);
 });

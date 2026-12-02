@@ -11,3 +11,4 @@
 /episodes/*/sfx
 /episodes/*/*.mp4
 .DS_Store
+/episodes/*/shorts

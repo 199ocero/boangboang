@@ -1,7 +1,7 @@
 // Motion graphics over a shot: where we are (lower-third when the location changes) and when it is
 // (a time / day chip the moment the narrator says it). Typed in mono with soft key ticks, like the cards.
 import React from 'react';
-import {Audio, Sequence, interpolate, useCurrentFrame} from 'remotion';
+import {Audio, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {KEYS} from '../theme/sfx';
 import {wordsOf} from '../timeline';
 
@@ -28,6 +28,8 @@ const TIME = /(\d{1,2}:\d{2})(?:\s*(a\.?m\.?|p\.?m\.?))?|\bday\s+(\d+|one|two|th
 
 export const Graphics: React.FC<{narration: string; words: number[]; location?: string}> = ({narration, words, location}) => {
 	const f = useCurrentFrame();
+	const {width, height} = useVideoConfig();
+	const tall = height > width; // Shorts: below the app's top bar, chip under the label instead of beside it
 	const m = narration.match(TIME);
 	let chip: {text: string; at: number} | null = null;
 	if (m) {
@@ -40,7 +42,7 @@ export const Graphics: React.FC<{narration: string; words: number[]; location?: 
 	return (
 		<>
 			{location && (
-				<div style={{position: 'absolute', left: 110, top: 92, opacity: fade(f, 4, 8, 96, 108), font: `400 26px ${MONO}`, letterSpacing: 5, color: '#e6e2d8', textShadow: '0 2px 8px rgba(0,0,0,0.8)'}}>
+				<div style={{position: 'absolute', left: tall ? 70 : 110, top: tall ? 240 : 92, opacity: fade(f, 4, 8, 96, 108), font: `400 26px ${MONO}`, letterSpacing: 5, color: '#e6e2d8', textShadow: '0 2px 8px rgba(0,0,0,0.8)'}}>
 					<div style={{display: 'flex', alignItems: 'center', gap: 16}}>
 						<span style={{width: 12, height: 12, background: RED}} />
 						<Typed text={location.toUpperCase()} at={6} f={f} />
@@ -50,7 +52,7 @@ export const Graphics: React.FC<{narration: string; words: number[]; location?: 
 				</div>
 			)}
 			{chip && f >= chip.at && (
-				<div style={{position: 'absolute', right: 110, top: 86, opacity: fade(f, chip.at, chip.at + 3, chip.at + 80, chip.at + 92), font: `400 30px ${MONO}`, letterSpacing: 4, color: '#f1eee6', padding: '10px 18px', border: '2px solid rgba(241,238,230,0.5)', background: 'rgba(10,11,12,0.55)', display: 'flex', alignItems: 'center', gap: 14}}>
+				<div style={{position: 'absolute', right: tall ? 70 : 110, top: tall ? 320 : 86, opacity: fade(f, chip.at, chip.at + 3, chip.at + 80, chip.at + 92), font: `400 30px ${MONO}`, letterSpacing: 4, color: '#f1eee6', padding: '10px 18px', border: '2px solid rgba(241,238,230,0.5)', background: 'rgba(10,11,12,0.55)', display: 'flex', alignItems: 'center', gap: 14}}>
 					<span style={{width: 12, height: 12, borderRadius: 6, background: RED, opacity: Math.floor(f / 15) % 2 ? 0.3 : 1}} />
 					<Typed text={chip.text} at={chip.at + 2} f={f} />
 					<Ticks text={chip.text} at={chip.at + 2} />

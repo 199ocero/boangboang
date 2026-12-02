@@ -22,7 +22,7 @@ boang search [text]   # lists episodes with the step each is on; pick one to con
 # or, all in one line:
 boang make six-days --premise="an outbreak starts in 6 days and only you know; you and your little brother in a 9th-floor apartment"
 ```
-That runs four steps, which you can also run one at a time:
+That runs these steps, which you can also run one at a time:
 
 | Step | Does |
 |---|---|
@@ -32,6 +32,7 @@ That runs four steps, which you can also run one at a time:
 | `boang voice {slug}` | ElevenLabs narration per chapter, with word timings written back (cached by text) |
 | `boang sfx {slug} [--no-earshot]` | Sound for every `sfx` cue: the open-source earshot bank when it truly matches (z ≥ 2.5), ElevenLabs otherwise (cached by prompt) |
 | `boang render {slug} [--frames=0-300]` | Remotion renders `out.mp4`; with `--frames`, a short `preview.mp4` |
+| `boang shorts {slug} [--pick] [--only=N]` | 1-3 YouTube Shorts from the finished episode (`shorts/N.mp4`, 1080x1920, -14 LUFS). Claude picks the climaxes into episode.json `shorts` (each a complete little story with a start, middle and end, built from runs of the episode's own scenes, with a typed time-skip like "TWO DAYS LATER" wherever it jumps in time; 60-100 s, plus a hook and a title) unless they're already there; each is re-drawn natively for 9:16 (the camera frames who is acting, closeups tighten, captions and cards move into the Shorts safe area), not cropped. Only the episode's existing narration, sfx and music; it ends on a "full story on my channel" card with the thumbnail. On upload, set the Short's **Related video** to the episode: that is the link the card points to |
 
 You can edit `episode.json` between steps. Preview it live with `boang studio {slug}` (opens Remotion Studio on that episode; restart it after editing `episode.json`).
 
